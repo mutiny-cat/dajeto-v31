@@ -7,11 +7,27 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "check": "astro check",
+    "images": "node .scripts/crear-imagenes-libros.mjs",
+    "images:watch": "node .scripts/crear-imagenes-libros.mjs --watch",
+    "images:test": "node --test .scripts/crear-imagenes-libros.test.mjs",
+    "favicons": "node .scripts/crear-favicons.mjs",
+    "favicons:test": "node --test .scripts/crear-favicons.test.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "astro-icon": "^1.2.0",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
+    "typescript": "^6.0.3"
   }
 }
