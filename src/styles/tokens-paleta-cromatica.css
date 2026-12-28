@@ -1,0 +1,35 @@
+/* DAJETO V3.1 — Paleta cromática y degradados aprobados.
+   Tema oscuro permanente. */
+
+:root {
+  /* Colores globales */
+  --color-texto: #F3F4ED;
+  --color-acento: #E6FB9A;
+  --color-texto-secundario: #A8B2A9;
+  --color-contorno: #6A784E;
+  --color-fondo: #09130D;
+
+  /* Fondo del menú móvil abierto.
+     Ambas variantes están aprobadas; se compararán durante la implementación. */
+  --fondo-menu-movil-original: linear-gradient(
+    112.5deg,
+    #162416 0%,
+    #08120C 42%,
+    #101F16 100%
+  );
+
+  --fondo-menu-movil-verdes-potenciados: linear-gradient(
+    112.5deg,
+    #243A25 0%,
+    #0A1A11 42%,
+    #19301F 100%
+  );
+
+  /* Fondo del pie de página */
+  --fondo-pie-pagina: linear-gradient(
+    180deg,
+    #0D1812 0%,
+    #09110C 50%,
+    #040B06 100%
+  );
+}
