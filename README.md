@@ -32,11 +32,44 @@ All commands are run from the root of the project, from a terminal:
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
 | `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
+| `pnpm dev`             | Starts local dev server at `localhost:54321`     |
 | `pnpm build`           | Build your production site to `./dist/`          |
 | `pnpm preview`         | Preview your build locally, before deploying     |
 | `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `pnpm astro -- --help` | Get help using the Astro CLI                     |
+
+## Configuración del editor
+
+`.vscode/settings.json` aplica al proyecto la indentación de dos espacios,
+UTF-8, finales LF y el formato al guardar. Instalar las extensiones recomendadas
+de Astro y Prettier; esta última se utiliza para Markdown.
+
+`.editorconfig` conserva esas convenciones en las herramientas compatibles y
+`.gitattributes` evita que Git cambie los finales de línea en Windows. Los
+espacios finales de Markdown se preservan porque pueden tener significado.
+Los recursos binarios no reciben conversiones de texto.
+
+Los másteres de `.sources/` se muestran como solo lectura en VS Code; esta
+protección pertenece al editor y no modifica los permisos del sistema.
+
+## Tipografías
+
+IBM Plex Sans e IBM Plex Mono se instalan desde Fontsource como dependencias
+de desarrollo. La API nativa de fuentes de Astro las gestiona en
+`astro.config.mjs`, mediante el proveedor npm con resolución exclusivamente local.
+No se necesitan peticiones a Fontsource, Google Fonts ni otros CDN al compilar
+las fuentes ya instaladas o al visitar el sitio.
+
+Se incluyen los pesos 400, 500, 600 y 700, en normal y cursiva, para el subconjunto
+latino. `<Font />`, de `astro:assets`, registra las fuentes en el `<head>`.
+`src/styles/tokens.css` centraliza los tokens de diseño, incluidos
+`--fuente-principal` y `--fuente-mono`, que utilizan las variables `--font-sans`
+y `--font-mono` generadas por Astro. `src/styles/global.css` es la entrada única:
+importa los tokens, aplica directamente las reglas tipográficas y añade un reset mínimo,
+sin eliminar los estilos nativos de foco, listas ni enlaces. En las futuras
+páginas, incluir ambos componentes `<Font />` e importar `global.css` desde el
+layout común.
+No importar además los CSS de Fontsource: duplicaría las declaraciones.
 
 ## Imágenes de las obras
 

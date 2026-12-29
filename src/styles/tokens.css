@@ -1,4 +1,4 @@
-/* DAJETO V3.1 — Paleta cromática y degradados aprobados.
+/* DAJETO V3.1 — Tokens de diseño compartidos.
    Tema oscuro permanente. */
 
 :root {
@@ -8,6 +8,10 @@
   --color-texto-secundario: #A8B2A9;
   --color-contorno: #6A784E;
   --color-fondo: #09130D;
+
+  /* Tipografía: Astro proporciona las familias y sus fuentes de respaldo. */
+  --fuente-principal: var(--font-sans, sans-serif);
+  --fuente-mono: var(--font-mono, monospace);
 
   /* Fondo del menú móvil abierto.
      Ambas variantes están aprobadas; se compararán durante la implementación. */

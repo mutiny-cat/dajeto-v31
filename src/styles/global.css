@@ -1,0 +1,41 @@
+@import "./tokens.css";
+
+/* Incluir bordes y rellenos en las dimensiones declaradas. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Aplicar la fuente principal definida en los tokens. */
+html {
+  font-family: var(--fuente-principal);
+}
+
+/* El espacio exterior de la página lo definirán los layouts. */
+body {
+  margin: 0;
+}
+
+/* Los controles deben respetar la tipografía de su contexto. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Aplicar la familia monoespaciada definida en los tokens. */
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--fuente-mono);
+}
+
+/* Evitar desbordamientos sin alterar las proporciones del contenido multimedia. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
