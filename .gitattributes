@@ -1,0 +1,8 @@
+# Mantener los finales LF también en Windows.
+* text=auto eol=lf
+
+# No aplicar conversiones de texto a imágenes ni fuentes.
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary

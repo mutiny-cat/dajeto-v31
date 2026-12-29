@@ -1,5 +1,23 @@
 {
+  // Heredar la configuración estricta recomendada por Astro.
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    // Alias relativos a este archivo para evitar cadenas de importaciones ../.
+    // Astro/Vite y TypeScript comparten estas rutas.
+    "paths": {
+      // Componentes reutilizables y estructuras de página.
+      "@components/*": ["./src/components/*"],
+      "@layouts/*": ["./src/layouts/*"],
+      // Estilos y recursos procesados por Astro.
+      "@styles/*": ["./src/styles/*"],
+      "@assets/*": ["./src/assets/*"],
+      // Colecciones de contenido y archivos de datos del proyecto.
+      "@content/*": ["./src/content/*"],
+      "@data/*": ["./src/data/*"]
+    }
+  },
+  // Incluir los tipos generados por Astro y los archivos del proyecto.
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  // No comprobar la salida compilada ni las herramientas locales de generación.
+  "exclude": ["dist", ".scripts"]
 }
