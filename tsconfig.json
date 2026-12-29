@@ -6,18 +6,42 @@
     // Astro/Vite y TypeScript comparten estas rutas.
     "paths": {
       // Componentes reutilizables y estructuras de página.
-      "@components/*": ["./src/components/*"],
-      "@layouts/*": ["./src/layouts/*"],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@layouts/*": [
+        "./src/layouts/*"
+      ],
       // Estilos y recursos procesados por Astro.
-      "@styles/*": ["./src/styles/*"],
-      "@assets/*": ["./src/assets/*"],
+      "@styles/*": [
+        "./src/styles/*"
+      ],
+      "@assets/*": [
+        "./src/assets/*"
+      ],
       // Colecciones de contenido y archivos de datos del proyecto.
-      "@content/*": ["./src/content/*"],
-      "@data/*": ["./src/data/*"]
+      "@content/*": [
+        "./src/content/*"
+      ],
+      "@data/*": [
+        "./src/data/*"
+      ],
+      "@utils/*": [
+        "./src/utils/*"
+      ],
+      "@schemas/*": [
+        "./src/schemas/*"
+      ],
     }
   },
   // Incluir los tipos generados por Astro y los archivos del proyecto.
-  "include": [".astro/types.d.ts", "**/*"],
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
   // No comprobar la salida compilada ni las herramientas locales de generación.
-  "exclude": ["dist", ".scripts"]
+  "exclude": [
+    "dist",
+    ".scripts"
+  ]
 }
