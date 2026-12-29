@@ -104,6 +104,22 @@ las salidas anteriores. `.scripts/` y `.sources/` siguen excluidas de Git:
 sin esas carpetas, el servidor omite la generación local y utiliza las imágenes
 ya guardadas en `src/assets/images/`. La compilación no depende de los másteres.
 
+## Iconos y logotipos de tiendas
+
+El script local `.scripts/optimizar-icons.mjs` procesa ambos grupos en una sola
+ejecución:
+
+```sh
+node .scripts/optimizar-icons.mjs
+```
+
+- `.sources/icons/` → `src/assets/icons/`.
+- `.sources/tiendas/` → `src/assets/tiendas/`.
+
+Solo optimiza SVG; los ZIP y los originales permanecen intactos. Conserva los
+nombres y las dimensiones, y evita aumentar el tamaño del archivo. Para procesar
+una sola carpeta, se mantienen las opciones `--input` y `--output`.
+
 ## Favicons
 
 `pnpm favicons` genera los iconos a partir de `.sources/favicon/djt.svg`, sin
