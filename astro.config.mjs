@@ -3,6 +3,9 @@ import icon from "astro-icon";
 import { defineConfig, fontProviders } from "astro/config";
 import { existsSync } from "node:fs";
 
+/** @type {{ close: () => Promise<void>, ready: () => Promise<void> } | undefined} */
+let bookImages;
+
 /**
  * Genera y vigila las imágenes de las obras únicamente durante el desarrollo.
  * La compilación utiliza las imágenes ya generadas en src/assets/images/.
@@ -34,10 +37,56 @@ function localBookImages() {
         }
         // Cargar el generador solo cuando están disponibles los archivos locales.
         const { watchImages } = await import(script.href);
-        watcher = await watchImages({ logger });
+        const { comprobarRecursosLibros } = await import("./.scripts/sync-libros.mjs");
+        bookImages = await watchImages({
+          logger,
+          onGenerated: () => comprobarRecursosLibros({ logger }),
+        });
+        watcher = bookImages;
       },
       "astro:server:done": async () => {
         // Cerrar la vigilancia y esperar a que termine el trabajo pendiente.
+        await watcher?.close();
+        watcher = undefined;
+        bookImages = undefined;
+      },
+    },
+  };
+}
+
+/**
+ * Sincroniza y vigila los Markdown de `.sources/info/libros/` únicamente
+ * durante el desarrollo. La compilación usa el contenido ya sincronizado
+ * en `src/content/libros/`.
+ * @returns {import('astro').AstroIntegration}
+ */
+function localBookSync() {
+  /** @type {{ close: () => Promise<void> } | undefined} */
+  let watcher;
+  return {
+    name: "local-book-sync",
+    hooks: {
+      "astro:server:setup": async ({ logger }) => {
+        const script = new URL("./.scripts/sync-libros.mjs", import.meta.url);
+        const input = new URL("./.sources/info/libros/", import.meta.url);
+        // Los scripts y las fuentes son locales e intencionadamente no están en Git.
+        if (![script, input].every((url) => existsSync(url))) {
+          logger.warn(
+            "Sincronización local de libros desactivada: faltan scripts o fuentes.",
+          );
+          return;
+        }
+        const { watchLibros, comprobarRecursosLibros } = await import(script.href);
+        watcher = await watchLibros({
+          logger,
+          validarRecursos: false,
+          onSynced: async () => {
+            if (bookImages) await bookImages.ready();
+            else await comprobarRecursosLibros({ logger });
+          },
+        });
+      },
+      "astro:server:done": async () => {
         await watcher?.close();
         watcher = undefined;
       },
@@ -55,6 +104,7 @@ export default defineConfig({
       iconDir: "src/assets/icons",
     }),
     localBookImages(),
+    localBookSync(),
   ],
   // Ocultar la barra de herramientas de Astro durante el desarrollo.
   devToolbar: { enabled: false },

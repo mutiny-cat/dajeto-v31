@@ -6,14 +6,16 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node .scripts/sync-libros.mjs --no-recursos && astro dev",
     "check": "astro check",
+    "sync:libros": "node .scripts/sync-libros.mjs",
+    "libros:test": "node --test .scripts/sync-libros.test.mjs .scripts/schema-libros.test.mjs",
     "images": "node .scripts/crear-imagenes-libros.mjs",
     "images:watch": "node .scripts/crear-imagenes-libros.mjs --watch",
     "images:test": "node --test .scripts/crear-imagenes-libros.test.mjs",
     "favicons": "node .scripts/crear-favicons.mjs",
     "favicons:test": "node --test .scripts/crear-favicons.test.mjs",
-    "build": "astro build",
+    "build": "node .scripts/sync-libros.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
