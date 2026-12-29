@@ -104,21 +104,32 @@ las salidas anteriores. `.scripts/` y `.sources/` siguen excluidas de Git:
 sin esas carpetas, el servidor omite la generación local y utiliza las imágenes
 ya guardadas en `src/assets/images/`. La compilación no depende de los másteres.
 
-## Iconos y logotipos de tiendas
+## Optimización de iconos
 
-El script local `.scripts/optimizar-icons.mjs` procesa ambos grupos en una sola
-ejecución:
+El script local `.scripts/optimizar-icons.mjs` optimiza los SVG de
+`.sources/icons/` y guarda los resultados en `src/assets/icons/`:
 
 ```sh
 node .scripts/optimizar-icons.mjs
 ```
 
-- `.sources/icons/` → `src/assets/icons/`.
-- `.sources/tiendas/` → `src/assets/tiendas/`.
-
 Solo optimiza SVG; los ZIP y los originales permanecen intactos. Conserva los
-nombres y las dimensiones, y evita aumentar el tamaño del archivo. Para procesar
-una sola carpeta, se mantienen las opciones `--input` y `--output`.
+nombres y las dimensiones, y evita aumentar el tamaño del archivo. Para indicar
+otras carpetas, se mantienen las opciones `--input` y `--output`.
+
+## Logotipos de tiendas (PNG)
+
+El script local `.scripts/optimizar-tiendas.mjs` optimiza los PNG de
+`.sources/tiendas/` y los guarda en `src/assets/tiendas/`:
+
+```sh
+node .scripts/optimizar-tiendas.mjs
+```
+
+Conserva los nombres, las dimensiones, la transparencia y el perfil ICC.
+Aplica compresión sin pérdida y utiliza el original si recomprimirlo aumenta
+su tamaño. No procesa ZIP ni SVG, ni modifica los másteres. Se pueden indicar
+otras carpetas mediante `--input` y `--output`.
 
 ## Favicons
 
